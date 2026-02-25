@@ -38,7 +38,7 @@ exports.register = async (req, res) => {
         if (insertErr) return res.status(500).json({ error: "Database Insert Error" });
 
         try {
-          const verificationLink = `https://stackenzo-frontend.vercel.app/${token}`;
+          const verificationLink = `https://stackenzo-frontend.vercel.app/verify/${token}`;
           
          await sendEmail({
   to: email,
@@ -182,7 +182,7 @@ exports.resendVerification = async (req, res) => {
       if (updateErr) return res.status(500).json({ error: "Update failed" });
 
       try {
-        const verificationLink = `https://stackenzo-frontend.vercel.app/${token}`;
+        const verificationLink = `https://stackenzo-frontend.vercel.app/verify/${token}`;
         await sendEmail({
           to: email,
           subject: "New Verification Request",
